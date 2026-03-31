@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <div class="title">Ghi Chú Việc Cần Làm</div>
+        <div class="subtitle">Kéo thả · Đổi màu · Nhắc hạn · Đồng bộ</div>
+      </div>
+      <div id="stats" class="stats"></div>
+    </header>
+
+    <div class="toolbar">
+      <input id="searchInput" class="search" placeholder="Tìm kiếm..." />
+      <div class="filters">
+        <button class="chip active" data-filter="all">Tất cả</button>
+        <button class="chip" data-filter="active">Chưa xong</button>
+        <button class="chip" data-filter="done">Đã xong</button>
+        <button class="chip" data-filter="overdue">Quá hạn</button>
+      </div>
+    </div>
+
+    <div class="composer">
+      <input id="taskInput" placeholder="Thêm việc mới..." maxlength="120" />
+      <button id="addBtn" class="primary-btn" title="Thêm việc">Thêm</button>
+    </div>
+
+    <div class="meta">
+      <select id="categorySelect" class="select"></select>
+      <select id="prioritySelect" class="select">
+        <option value="low">Ưu tiên thấp</option>
+        <option value="med" selected>Ưu tiên vừa</option>
+        <option value="high">Ưu tiên cao</option>
+      </select>
+      <input id="dueInput" class="date" type="datetime-local" />
+    </div>
+
+    <div class="palette" id="palette"></div>
+
+    <ul id="taskList" class="task-list"></ul>
+    <div id="emptyState" class="empty">Chưa có việc nào. Thêm một việc để bắt đầu.</div>
+
+    <details class="settings">
+      <summary>Cài đặt</summary>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label>Giao diện</label>
+          <div class="toggle-group">
+            <button class="chip" data-theme="light">Sáng</button>
+            <button class="chip" data-theme="dark">Tối</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Kích thước chữ</label>
+          <input id="fontSize" type="range" min="12" max="18" value="14" />
+        </div>
+        <div class="setting-row">
+          <label>Độ giãn dòng</label>
+          <input id="density" type="range" min="0" max="2" value="1" />
+        </div>
+        <div class="setting-row">
+          <label>Danh mục</label>
+          <div class="inline">
+            <input id="newCategory" placeholder="Thêm danh mục..." maxlength="24" />
+            <button id="addCategory" class="secondary-btn">Thêm</button>
+          </div>
+          <div id="categoryList" class="tag-list"></div>
+        </div>
+        <div class="setting-row">
+          <label>Dữ liệu</label>
+          <div class="inline">
+            <button id="exportBtn" class="secondary-btn">Xuất JSON</button>
+            <button id="importBtn" class="secondary-btn">Nhập JSON</button>
+            <input id="importFile" type="file" accept="application/json" hidden />
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+    <button id="undoBtn" class="secondary-btn">Hoàn tác</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

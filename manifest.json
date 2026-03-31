@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Smart ToDo",
+  "version": "1.0",
+  "description": "ToDo extension with drag, color, reminders, and sync",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["storage", "alarms", "notifications"],
+  "commands": {
+    "open-todo": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Open ToDo window"
+    },
+    "quick-add": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Open ToDo and focus add input"
+    }
+  }
+}
